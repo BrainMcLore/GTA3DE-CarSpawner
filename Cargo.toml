@@ -1,0 +1,48 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "crates/car-spawner-core",
+    "crates/car-spawner-dll",
+    "crates/car-spawner-injector",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+authors = ["GTA3DE CarSpawner contributors"]
+
+[workspace.dependencies]
+car-spawner-core = { path = "crates/car-spawner-core" }
+hudhook = { version = "0.9.3", default-features = false, features = ["dx11", "dx12"] }
+imgui = "0.12"
+detour = "0.11"
+png = "0.17"
+native-windows-gui = "1.0.13"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Environment",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -1,0 +1,26 @@
+# Build artefacts
+/target/
+/dist/
+**/*.pdb
+**/*.ilk
+**/*.exp
+**/*.lib.tmp
+
+# Local runtime files (INI, logs) created next to the DLL / injector
+/CarSpawner.ini
+/CarSpawner.log
+/CarSpawnerInjector.log
+*.log
+
+# Full-size source screenshots fetched by tools/fetch_vehicle_images.py.
+# The generated 256x144 atlas is committed instead.
+/assets/vehicles/source/
+
+# Editors / OS
+.vs/
+.idea/
+.vscode/
+*.user
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a crash, a broken spawn or a UI problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve CarSpawner! Please attach `CarSpawner.log` and `CarSpawnerInjector.log` if possible.
+        Only GTA III – The Definitive Edition **1.112.48699928** is supported.
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version
+      description: Shown in the game's settings screen (for example 1.112.48699928).
+      placeholder: "1.112.48699928"
+    validations:
+      required: true
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Graphics API
+      options:
+        - DirectX 12
+        - DirectX 11
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Menu language
+      options:
+        - Русский
+        - English
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste `CarSpawner.log`, `CarSpawnerInjector.log` and (if relevant) `CarSpawner.ini`.
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I use GTA III – The Definitive Edition 1.112.48699928 (not the classic 2001 release or another patch).
+          required: true
+        - label: I did not install ASI Loader, CLEO or other mod loaders for this test.
+          required: false
