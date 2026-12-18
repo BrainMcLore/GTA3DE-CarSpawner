@@ -16,7 +16,7 @@ written in **Rust**. No ASI Loader, no CLEO, no extra mod files: one DLL and one
 - **DirectX 12 and DirectX 11** overlays, including when ReShade or other DXGI overlays are installed.
 - **No ASI / CLEO / loader dependencies**. The injector starts `LibertyCity.exe` directly or attaches to a running game.
 - **Build verification**: the DLL checks the 1.112 executable byte-for-byte and disables itself safely on other builds.
-- **Open source** (MIT): Rust workspace, shared core crate, unit tests, CI, tag-triggered releases and reproducible asset tools.
+- **Open source** (MIT): Rust workspace, shared core crate, unit tests and reproducible asset tools.
 
 | Русский интерфейс | Injector (English) |
 |---|---|
@@ -24,7 +24,7 @@ written in **Rust**. No ASI Loader, no CLEO, no extra mod files: one DLL and one
 
 ## Download and use
 
-1. Download `GTA3DE-CarSpawner-v2.0.0-win64.zip` from the **Releases** page and extract it anywhere
+1. Download `GTA3DE-CarSpawner-v2.0.0-win64.zip` from the [Releases](https://github.com/BrainMcLore/GTA3DE-CarSpawner/releases) page and extract it anywhere
    (for example `C:\Games\GTA3DE-CarSpawner`). You do **not** need to copy anything into the game folder.
 2. Keep `CarSpawnerInjector.exe` and `CarSpawner.dll` in the same folder.
 3. Run `CarSpawnerInjector.exe`.
@@ -130,7 +130,7 @@ Visual Studio 2022 Build Tools with **Desktop development with C++** and the Win
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
-./scripts/package.ps1          # builds release and creates dist/GTA3DE-CarSpawner-v2.0.0-win64.zip
+cargo build --release --workspace --locked   # binaries -> target\release\CarSpawner.dll + CarSpawnerInjector.exe
 ```
 
 Rebuilding the vehicle atlas (optional, requires Python 3.10+, Pillow and `curl.exe`):
@@ -149,8 +149,7 @@ python tools/build_assets.py           # rebuilds crates/car-spawner-dll/assets/
 | `crates/car-spawner-injector` | `CarSpawnerInjector.exe`: NWG GUI, CLI, discovery, injection |
 | `tools/` | Asset fetch and atlas build scripts |
 | `assets/vehicles/` | Thumbnail credits and source metadata (`source/` is downloaded on demand) |
-| `docs/` | Screenshots and publishing instructions ([DEPLOY.md](DEPLOY.md)) |
-| `.github/` | CI (`ci.yml`), release workflow (`release.yml`), issue/PR templates |
+| `docs/screenshots/` | Screenshots used in this README |
 
 ## Troubleshooting
 

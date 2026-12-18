@@ -17,7 +17,7 @@
 - **DirectX 12 и DirectX 11**, в том числе вместе с ReShade (`dxgi.dll`) в папке игры.
 - **Без ASI / CLEO / сторонних лаунчеров**: инжектор сам запускает `LibertyCity.exe` или подключается к уже запущенной игре.
 - **Проверка сборки игры**: DLL сверяет байты `LibertyCity.exe` 1.112 и безопасно отключается на других версиях.
-- **Открытый исходный код** (MIT): Rust-workspace, общий core-crate, тесты, CI, релизы по тегам и скрипты сборки ассетов.
+- **Открытый исходный код** (MIT): Rust-workspace, общий core-crate, тесты и скрипты сборки ассетов.
 
 | English UI | Инжектор |
 |---|---|
@@ -25,7 +25,7 @@
 
 ## Скачивание и запуск
 
-1. Скачайте `GTA3DE-CarSpawner-v2.0.0-win64.zip` на странице **Releases** и распакуйте в любую папку
+1. Скачайте `GTA3DE-CarSpawner-v2.0.0-win64.zip` на странице [Releases](https://github.com/BrainMcLore/GTA3DE-CarSpawner/releases) и распакуйте в любую папку
    (например, `C:\Games\GTA3DE-CarSpawner`). Копировать файлы в папку игры **не нужно**.
 2. `CarSpawnerInjector.exe` и `CarSpawner.dll` должны лежать в одной папке.
 3. Запустите `CarSpawnerInjector.exe`.
@@ -131,7 +131,7 @@ Visual Studio 2022 Build Tools с компонентом **Desktop development w
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
-./scripts/package.ps1          # собирает release и создаёт dist/GTA3DE-CarSpawner-v2.0.0-win64.zip
+cargo build --release --workspace --locked   # бинарники -> target\release\CarSpawner.dll + CarSpawnerInjector.exe
 ```
 
 Пересборка атласа миниатюр (необязательно; нужны Python 3.10+, Pillow и `curl.exe`):
@@ -150,8 +150,7 @@ python tools/build_assets.py           # пересобирает crates/car-spa
 | `crates/car-spawner-injector` | `CarSpawnerInjector.exe`: GUI на NWG, CLI, поиск игры, внедрение DLL |
 | `tools/` | Скрипты загрузки изображений и сборки атласа |
 | `assets/vehicles/` | Атрибуция миниатюр и метаданные (`source/` скачивается по необходимости) |
-| `docs/` | Скриншоты и инструкция по публикации ([DEPLOY.md](DEPLOY.md)) |
-| `.github/` | CI (`ci.yml`), релизный workflow (`release.yml`), шаблоны issue и PR |
+| `docs/screenshots/` | Скриншоты, используемые в этом README |
 
 ## Решение проблем
 
